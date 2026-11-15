@@ -36,7 +36,7 @@ export function HomePage({
   addRecord: () => void;
   postCard: (post: Post) => ReactNode;
 }) {
-  const { yakumans } = useCatalog();
+  const { yakumans, platforms } = useCatalog();
   let filtered = posts.filter(
     (p) =>
       (!platform || p.platform === platform) &&
@@ -68,15 +68,13 @@ export function HomePage({
           </div>
           <div className="mb-5 flex items-center justify-between gap-2 border-b border-line pb-[14px] max-[360px]:flex-wrap">
             <div
-              className="flex gap-1 [&>button]:min-h-[38px] [&>button]:rounded-md [&>button]:border [&>button]:border-transparent [&>button]:px-[11px] [&>button]:py-2 [&>button]:text-[11px] [&>button]:whitespace-nowrap [&>button]:text-muted [&>button:hover]:bg-raised [&>button[data-active=true]]:border-[#514456] [&>button[data-active=true]]:bg-raised [&>button[data-active=true]]:text-content light:[&>button[data-active=true]]:border-[#c2accb] max-[850px]:[&>button]:px-[7px] max-[850px]:[&>button]:text-[10px] max-[700px]:[&>button]:min-h-11"
+              className="flex flex-wrap gap-1 [&>button]:min-h-[38px] [&>button]:rounded-md [&>button]:border [&>button]:border-transparent [&>button]:px-[11px] [&>button]:py-2 [&>button]:text-[11px] [&>button]:whitespace-nowrap [&>button]:text-muted [&>button:hover]:bg-raised [&>button[data-active=true]]:border-[#514456] [&>button[data-active=true]]:bg-raised [&>button[data-active=true]]:text-content light:[&>button[data-active=true]]:border-[#c2accb] max-[850px]:[&>button]:px-[7px] max-[850px]:[&>button]:text-[10px] max-[700px]:[&>button]:min-h-11"
               role="group"
               aria-label="Filter by platform"
             >
               {[
                 ["", "All tables"],
-                ["Mahjong Soul", "Mahjong Soul"],
-                ["Tenhou", "Tenhou"],
-                ["In person", "In person"],
+                ...platforms.map((platform) => [platform, platform]),
               ].map(([value, label]) => (
                 <button
                   key={value}

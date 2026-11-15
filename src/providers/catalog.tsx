@@ -21,8 +21,12 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     for (const path of ["/posts", "/stats", "/auth/me"]) prefetchApi(path);
     api<Catalog>("/catalog", { signal: controller.signal })
       .then((data) => {
-        if (!data.yakumans?.length || !data.tileIds?.length) {
-          throw new Error("The API returned an empty yakuman catalog.");
+        if (
+          !data.yakumans?.length ||
+          !data.tileIds?.length ||
+          !data.platforms?.length
+        ) {
+          throw new Error("The API returned an incomplete game catalog.");
         }
         if (!controller.signal.aborted) setCatalog(data);
       })

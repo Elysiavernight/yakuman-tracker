@@ -150,7 +150,7 @@ export function RecordForm({
   onSuccess: () => void;
   initialRecord?: Post;
 }) {
-  const { yakumans, tileIds, getYakuman } = useCatalog();
+  const { yakumans, tileIds, platforms, getYakuman } = useCatalog();
   const [types, setTypes] = useState<string[]>(() => [
     ...(initialRecord?.types ?? []),
   ]);
@@ -385,11 +385,11 @@ export function RecordForm({
               name="platform"
               defaultValue={initialRecord?.platform ?? "Other"}
             >
-              <option>Other</option>
-              <option>Mahjong Soul</option>
-              <option>Tenhou</option>
-              <option>Riichi City</option>
-              <option>In person</option>
+              {platforms.map((platform) => (
+                <option key={platform} value={platform}>
+                  {platform}
+                </option>
+              ))}
             </select>
           </label>
           <label>

@@ -42,6 +42,7 @@ export interface Yakuman {
 }
 
 export interface Catalog {
+  platforms: string[];
   yakumans: Yakuman[];
   tileIds: string[];
 }
