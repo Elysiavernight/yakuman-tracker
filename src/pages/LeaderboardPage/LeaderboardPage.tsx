@@ -12,6 +12,36 @@ const modes = [
 
 const rankingRow = "grid grid-cols-[32px_minmax(0,1fr)_60px_24px] items-center gap-2 px-3 py-3 text-left sm:grid-cols-[56px_minmax(0,1fr)_88px_112px] sm:gap-4 sm:px-5";
 
+const podiumPlaces = [
+  { label: "1st", medal: "🥇", column: "col-start-2", step: "h-24 border-[#d7a74c] from-[#f8df97] to-[#c99331] text-[#382307] sm:h-28", trophy: { cup: "#ffcd55", trim: "#86520c" } },
+  { label: "2nd", medal: "🥈", column: "col-start-1", step: "h-20 border-[#a6afb9] from-[#ebeff4] to-[#a4aebb] text-[#27313c] sm:h-22", trophy: { cup: "#e1e8ef", trim: "#59697b" } },
+  { label: "3rd", medal: "🥉", column: "col-start-3", step: "h-16 border-[#b17c51] from-[#e8bc94] to-[#ba8257] text-[#331e12] sm:h-18", trophy: { cup: "#dd9b69", trim: "#763d21" } },
+] as const;
+
+function PodiumTrophy({ cup, trim }: { cup: string; trim: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className="size-7 sm:size-8" aria-hidden="true">
+      <path d="M9 7H3v3a6 6 0 0 0 7 6m13-9h6v3a6 6 0 0 1-7 6" fill="none" stroke={trim} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M14 19h4v5l3 2v2H11v-2l3-2z" fill={cup} stroke={trim} strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M8 4h16v8a8 8 0 0 1-16 0z" fill={cup} stroke={trim} strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M11.5 8v4a4.5 4.5 0 0 0 2 3.75" fill="none" stroke="white" strokeOpacity=".75" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="8" y="26" width="16" height="4" rx="1" fill={trim} />
+    </svg>
+  );
+}
+
+function Rank({ index }: { index: number }) {
+  const place = podiumPlaces[index];
+  return place ? (
+    <span className="text-lg leading-none">
+      <span aria-hidden="true">{place.medal}</span>
+      <span className="sr-only">{place.label} place</span>
+    </span>
+  ) : (
+    <span className="text-xs text-muted">{(index + 1).toLocaleString()}</span>
+  );
+}
+
 export function LeaderboardPage({
   posts,
   stats,
@@ -45,7 +75,7 @@ export function LeaderboardPage({
   return (
     <section className="min-w-0">
       <header className="mb-6 border-b border-line py-8 sm:py-12">
-        <h1 className="font-display text-[44px] leading-none font-normal sm:text-[60px]">Yakuman leaderboard</h1>
+        <h1 className="text-[28px] leading-tight sm:text-[36px]">Yakuman leaderboard</h1>
         <p className="mt-3 text-sm text-secondary sm:text-base">See who’s recorded the most hands and which yakuman turn up most often</p>
       </header>
       <div className="mb-6 flex flex-wrap items-center gap-3">
@@ -83,7 +113,7 @@ export function LeaderboardPage({
               const y = getYakuman(t.id);
               return (
                 <li className="grid grid-cols-[24px_minmax(0,1fr)_60px] items-center gap-3 px-3 py-4 sm:grid-cols-[40px_96px_minmax(0,1fr)_minmax(0,2fr)_80px] sm:gap-4 sm:px-5" key={t.id}>
-                  <span className="text-xs text-muted">{(i + 1).toLocaleString()}</span>
+                  <Rank index={i} />
                   <span lang="ja" className="hidden text-sm text-muted sm:block">{y.japanese}</span>
                   <div>
                     <h3 className="text-sm">{y.name}</h3>
@@ -100,21 +130,32 @@ export function LeaderboardPage({
         </section>
       ) : leaders.length ? (
         <>
-          <div className="mb-6 grid gap-3 sm:grid-cols-3" aria-label="Top three players">
-            {leaders.slice(0, 3).map((l, i) => (
-              <button className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-line bg-surface p-4 text-left hover:bg-raised sm:content-start sm:items-start" key={l.user.id} onClick={() => onProfile(l.user.id)}>
-                <Avatar user={l.user} />
-                <span className="min-w-0 [overflow-wrap:anywhere]">
-                  <strong className="block text-sm font-medium">{l.user.name}</strong>
-                  <span className="text-xs text-muted">@{l.user.username}</span>
-                </span>
-                <span className={`text-sm ${i === 0 ? "text-accent" : "text-muted"}`}>#{i + 1}</span>
-                <span className="col-span-full flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 border-t border-line pt-3">
-                  <strong className="text-2xl leading-none font-medium">{l.count.toLocaleString()}</strong>
-                  <span className="text-xs text-muted">{mode === "specific" ? getYakuman(specific).name : "Yakuman recorded"}</span>
-                </span>
-              </button>
-            ))}
+          <div className="mb-6 grid grid-cols-3 items-end gap-1.5 rounded-2xl border border-line bg-surface p-2 sm:gap-2 sm:p-4" role="group" aria-label="Top three players">
+            {podiumPlaces.map((place, i) => {
+              const leader = leaders[i];
+              if (!leader) return null;
+
+              return (
+                <button
+                  className={`${place.column} row-start-1 min-w-0 rounded-t-xl rounded-b-md hover:bg-raised focus-visible:-outline-offset-2`}
+                  key={leader.user.id}
+                  onClick={() => onProfile(leader.user.id)}
+                >
+                  <span className="sr-only">{place.label} place: </span>
+                  <span className="block px-1 py-3 sm:px-3 sm:py-4">
+                    <Avatar user={leader.user} large />
+                    <strong className="mt-1.5 block truncate text-sm font-medium">{leader.user.name}</strong>
+                    <span className="block truncate text-xs text-muted">@{leader.user.username}</span>
+                    <span className="mt-2 block text-lg leading-tight font-medium sm:text-xl">{leader.count.toLocaleString()}</span>
+                    <span className="block text-xs text-muted">recorded</span>
+                  </span>
+                  <span className={`${place.step} flex flex-col items-center justify-center gap-1 rounded-t-xl rounded-b-md border bg-linear-to-b text-sm leading-none font-semibold`} aria-hidden="true">
+                    <PodiumTrophy {...place.trophy} />
+                    <span>{place.label}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
           <div className="rounded-2xl border border-line bg-surface">
             <div className={`${rankingRow} rounded-t-2xl bg-inset text-xs font-medium text-muted`}>
@@ -122,7 +163,7 @@ export function LeaderboardPage({
             </div>
             {leaders.map((l, i) => (
               <button className={`${rankingRow} relative w-full border-t border-line last:rounded-b-2xl hover:bg-raised focus-visible:z-10 focus-visible:-outline-offset-2`} key={l.user.id} onClick={() => onProfile(l.user.id)}>
-                <span className="text-xs text-muted">{(i + 1).toLocaleString()}</span>
+                <Rank index={i} />
                 <span className="flex min-w-0 items-center gap-2 sm:gap-3">
                   <Avatar user={l.user} />
                   <span className="min-w-0 [overflow-wrap:anywhere]">
