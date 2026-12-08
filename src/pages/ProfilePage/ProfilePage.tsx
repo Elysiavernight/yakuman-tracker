@@ -36,7 +36,7 @@ export function ProfilePage({
   const profilePosts = posts.filter((post) => post.userId === profile?.id);
   const pinnedPosts = profilePosts.filter((post) => post.pinned);
   return (
-    <section className="pt-[45px] max-[700px]:pt-7">
+    <section className="pt-6 sm:pt-8">
       {profileLoading ? (
         <Loading />
       ) : profileError ? (
@@ -56,38 +56,37 @@ export function ProfilePage({
             postCard={pinnedPostCard}
           />
           <YakumanCollection posts={profilePosts} />
-          <section aria-label="Yakuman memories">
-            <div className="mb-[22px] flex items-center justify-between gap-[15px] [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-.9px] max-[430px]:[&_h2]:text-[22px] mt-[42px]">
+          <section aria-label="Recorded hands" className="mt-8">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2>The memories</h2>
+                <h2 className="text-2xl">Recorded hands</h2>
                 {own && (
                   <p className="mt-1 text-xs text-muted">
-                    {pinnedPosts.length}/3 pinned · Pin posts to feature them
-                    above without moving your memories.
+                    {pinnedPosts.length}/3 pinned · Pin records to feature them above
                   </p>
                 )}
               </div>
               {own && (
                 <button
-                  className="inline-flex min-h-9 items-center justify-center gap-[7px] border-0 bg-transparent py-2 text-xs text-accent hover:underline max-[700px]:min-h-11"
+                  className="button button-secondary"
                   onClick={addRecord}
                 >
                   <Icon name="plus" size={16} />
-                  Add a hand
+                  Record a yakuman
                 </button>
               )}
             </div>
-            <div className="grid grid-cols-2 items-start gap-5 max-[850px]:grid-cols-1 [&_article_h3]:text-xl">
+            <div className="grid items-start gap-4 lg:grid-cols-2">
               {profilePosts.length ? (
                 profilePosts.map(postCard)
               ) : (
                 <Empty
-                  title="The best hands are still ahead."
-                  text="Your recorded yakuman will appear here."
+                  title="No recorded hands yet"
+                  text={own ? "Your recorded yakuman will appear here" : "This player hasn’t recorded a yakuman yet"}
                   action={
                     own ? (
                       <button
-                        className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-transparent bg-accent text-accent-ink shadow-sm hover:bg-accent-hover"
+                        className="button button-primary"
                         onClick={addRecord}
                       >
                         Record your first yakuman
@@ -101,11 +100,11 @@ export function ProfilePage({
         </>
       ) : (
         <Empty
-          title="Your own little hall of fame."
-          text="Log in to see your collection, or create an account to start your journey."
+          title="Your yakuman collection"
+          text="Log in to see your collection or create an account to start recording hands"
           action={
             <button
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-transparent bg-accent text-accent-ink shadow-sm hover:bg-accent-hover"
+              className="button button-primary"
               onClick={() => onLogin()}
             >
               Log in

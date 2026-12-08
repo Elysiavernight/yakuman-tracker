@@ -36,20 +36,16 @@ export function AuthForm({
   }
   return (
     <Modal
-      title={mode === "login" ? "Welcome back." : "Your journey starts here."}
+      title={mode === "login" ? "Log in" : "Create an account"}
       onClose={onClose}
     >
-      <div className="mt-6 mb-5 flex justify-center [&>[data-tile]]:h-[65px] [&>[data-tile]]:w-12 [&>[data-tile]]:-rotate-7 [&+p]:text-center">
-        <Tile id="7z" />
-      </div>
-      <p className="mt-[7px] mb-6 text-sm leading-[1.8] text-muted">
-        {mode === "login"
-          ? "A few rare hands. A lot of good memories. Log in to keep yours together."
-          : "Save your rarest hands, build your collection, and celebrate with friends."}
+      <p className="mb-4 text-sm text-secondary">
+        {mode === "login" ? "Log in to manage your yakuman records" : "Create an account to record your yakuman"}
       </p>
-      <div className="flex gap-1 rounded-[9px] border border-line bg-inset p-1 [&>button]:flex [&>button]:min-h-9 [&>button]:items-center [&>button]:justify-center [&>button]:gap-2 [&>button]:rounded-md [&>button]:border [&>button]:border-transparent [&>button]:bg-transparent [&>button]:px-[14px] [&>button]:py-[9px] [&>button]:text-[11px] [&>button]:whitespace-nowrap [&>button]:text-muted [&>button[data-active=true]]:border-[#55465d] [&>button[data-active=true]]:bg-raised [&>button[data-active=true]]:text-content light:[&>button[data-active=true]]:border-[#c2accb] [&>button:hover]:text-content max-[700px]:[&>button]:min-h-11 max-[430px]:[&>button]:gap-[5px] max-[430px]:[&>button]:px-[7px] max-[430px]:[&>button]:text-[10px] mb-[23px] [&>button]:flex-1">
+      <div className="segmented mb-5 rounded-xl border border-line bg-inset p-1" role="group" aria-label="Account action">
         <button
-          data-active={mode === "login"}
+          className="segment flex-1"
+          aria-pressed={mode === "login"}
           onClick={() => {
             setMode("login");
             setError("");
@@ -58,7 +54,8 @@ export function AuthForm({
           Log in
         </button>
         <button
-          data-active={mode === "signup"}
+          className="segment flex-1"
+          aria-pressed={mode === "signup"}
           onClick={() => {
             setMode("signup");
             setError("");
@@ -69,7 +66,7 @@ export function AuthForm({
       </div>
       <form
         onSubmit={submit}
-        className="grid gap-[19px] [&_label]:text-sm [&_label>small]:mt-1.5 [&_label>small]:block [&_label>small]:text-[11px] [&_label>small]:text-muted [&_button[type=submit]]:min-h-11"
+        className="grid gap-4 [&>label]:text-sm [&_label>small]:mt-1 [&_label>small]:block [&_label>small]:text-xs [&_label>small]:text-muted"
         key={mode}
       >
         {mode === "signup" && (
@@ -79,7 +76,6 @@ export function AuthForm({
               name="name"
               required
               maxLength={40}
-              placeholder="What should we call you?"
               autoComplete="nickname"
             />
           </label>
@@ -92,12 +88,11 @@ export function AuthForm({
             minLength={3}
             maxLength={24}
             pattern="[a-zA-Z0-9_]+"
-            placeholder="Your username"
             autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}
           />
-          <small>3–24 letters, numbers, or underscores.</small>
+          <small>3–24 letters, numbers, or underscores</small>
         </label>
         <label>
           Password
@@ -115,28 +110,24 @@ export function AuthForm({
         </label>
         {error && (
           <p
-            className="rounded-lg border border-danger/20 bg-danger/5 px-[13px] py-[11px] text-xs text-danger"
+            className="rounded-lg border border-danger/20 px-3 py-2 text-sm text-danger"
             role="alert"
           >
             {error}
           </p>
         )}
         <button
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-transparent bg-accent text-accent-ink shadow-sm hover:bg-accent-hover w-full"
+          className="button button-primary w-full"
           type="submit"
           disabled={busy}
         >
           {busy
-            ? "One moment…"
+            ? mode === "login" ? "Logging in…" : "Creating account…"
             : mode === "login"
               ? "Log in"
               : "Create account"}
-          <Icon name="arrow" size={18} />
         </button>
       </form>
-      <p className="mt-6 text-center text-[11px] text-muted">
-        Your next yakuman deserves to be remembered.
-      </p>
     </Modal>
   );
 }
@@ -227,36 +218,36 @@ export function RecordForm({
   return (
     <Modal
       title={
-        initialRecord ? "Edit your recorded hand." : "A hand worth remembering."
+        initialRecord ? "Edit yakuman record" : "Record a yakuman"
       }
       onClose={onClose}
       onPaste={handlePaste}
       wide
     >
-      <p className="mt-[7px] mb-6 text-sm leading-[1.8] text-muted">
-        Choose your yakuman. Add as much of the story as you like.
+      <p className="mb-5 text-sm text-secondary">
+        Select at least one yakuman type. The rest of the record is optional.
       </p>
-      <form onSubmit={submit} className="grid gap-[23px] [&>label]:text-sm">
+      <form onSubmit={submit} className="grid gap-5 [&>label]:text-sm">
         <section>
-          <div className="mb-[13px] flex items-center justify-between gap-3 [&_h3]:font-sans [&_h3]:text-[13px] [&_h3]:font-semibold [&_h3]:tracking-normal">
-            <h3>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm">
               Yakuman type{" "}
-              <span className="ml-[7px] inline-block text-[11px] font-normal tracking-normal text-accent">
+              <span className="ml-2 text-xs font-normal text-muted">
                 Required
               </span>
             </h3>
             <span className="text-xs text-muted">Select all that apply</span>
           </div>
-          <div className="flex min-w-0 items-center gap-2 rounded-lg border border-line bg-inset px-3 text-muted [&_input]:m-0 [&_input]:min-h-10 [&_input]:w-full [&_input]:border-0 [&_input]:bg-transparent [&_input]:px-0 [&_input]:py-2.5 [&_input]:text-xs [&_input]:outline-offset-0">
-            <Icon name="search" size={17} />
+          <div className="search-field">
+            <Icon name="search" />
             <input
               aria-label="Search yakuman types"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Find a yakuman…"
+              placeholder="Search yakuman"
             />
           </div>
-          <div className="mt-3 grid max-h-[282px] grid-cols-2 gap-2 overflow-auto overscroll-contain p-[3px] max-[430px]:max-h-[300px] max-[430px]:grid-cols-1">
+          <div className="mt-2 grid max-h-72 grid-cols-2 gap-2 overflow-auto overscroll-contain p-1 max-sm:grid-cols-1">
             {yakumans
               .filter((y) =>
                 `${y.name} ${y.english} ${y.japanese}`
@@ -268,56 +259,56 @@ export function RecordForm({
                   type="button"
                   key={y.id}
                   aria-pressed={types.includes(y.id)}
-                  className="group flex min-w-0 items-center justify-between gap-2 rounded-lg border border-line bg-inset px-2.5 py-[11px] text-left hover:bg-raised aria-pressed:border-accent aria-pressed:bg-accent/5 [&>span:first-child]:min-w-0 [&_strong]:block [&_strong]:text-[13px] [&_strong]:leading-[1.4] [&_strong]:font-medium [&_small]:mt-1 [&_small]:block [&_small]:text-[11px] [&_small]:text-muted max-[700px]:[&_strong]:text-sm"
+                  className="group flex min-w-0 items-center justify-between gap-2 rounded-lg border border-line bg-inset px-3 py-2 text-left hover:bg-raised focus-visible:-outline-offset-2 aria-pressed:bg-raised [&>span:first-child]:min-w-0 [&_strong]:block [&_strong]:text-sm [&_strong]:font-medium [&_small]:block [&_small]:text-xs [&_small]:text-muted"
                   onClick={() => toggle(y.id)}
                 >
                   <span>
                     <strong>{y.name}</strong>
                     <small>{y.english}</small>
                   </span>
-                  <span className="flex items-center gap-2.5 [&>span:first-child:not(:last-child)]:max-w-[45px] [&>span:first-child:not(:last-child)]:text-[11px] [&>span:first-child:not(:last-child)]:text-muted">
+                  <span className="flex items-center gap-2 text-xs text-muted">
                     {y.multiplier === 2 ? (
-                      <span className="text-[11px] text-gold">2×</span>
+                      <span>2×</span>
                     ) : (
-                      <span className="font-serif">{y.japanese}</span>
+                      <span lang="ja" className="max-w-12">{y.japanese}</span>
                     )}
-                    <span className="flex size-4 shrink-0 items-center justify-center rounded-sm border border-[#6e5a78] group-aria-pressed:border-accent group-aria-pressed:bg-accent group-aria-pressed:text-accent-ink">
-                      {types.includes(y.id) && <Icon name="check" size={13} />}
+                    <span className="flex size-5 shrink-0 items-center justify-center rounded-sm border border-muted group-aria-pressed:border-accent group-aria-pressed:bg-accent group-aria-pressed:text-accent-ink">
+                      {types.includes(y.id) && <Icon name="check" />}
                     </span>
                   </span>
                 </button>
               ))}
           </div>
           {types.length > 0 && (
-            <p className="mx-[3px] mt-3 flex items-start gap-[7px] text-xs text-accent [&>svg]:shrink-0">
-              <Icon name="check" size={16} />
+            <p className="mx-1 mt-2 flex items-start gap-2 text-xs text-secondary [&>svg]:shrink-0">
+              <Icon name="check" />
               {types.map((id) => getYakuman(id).name).join(" + ")}
             </p>
           )}
         </section>
-        <section className="overflow-hidden rounded-[10px] border border-line">
+        <section className="rounded-xl border border-line">
           <button
             type="button"
-            className="flex w-full items-center justify-between gap-2.5 border-0 bg-raised px-[15px] py-[14px] text-xs [&>span]:flex [&>span]:items-center [&>span]:gap-[9px] [&_strong]:font-medium [&>svg]:text-muted"
+            className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl bg-inset px-4 py-2 text-sm hover:bg-raised aria-expanded:rounded-b-none [&>span]:flex [&>span]:flex-wrap [&>span]:items-center [&>span]:gap-2 [&_strong]:font-medium [&>svg]:text-muted"
             aria-expanded={builder}
             onClick={() => setBuilder(!builder)}
           >
             <span>
               <Icon name="tiles" />
               <strong>Build your hand</strong>
-              <span className="ml-[7px] inline-block text-[11px] font-normal tracking-normal text-muted">
+              <span className="text-xs font-normal text-muted">
                 Optional
               </span>
             </span>
             <Icon name={builder ? "close" : "plus"} />
           </button>
           {builder && (
-            <div className="p-4 max-[700px]:p-[14px]">
+            <div className="p-3 sm:p-4">
               <p className="text-xs text-muted">
                 Choose 14 tiles (up to 18 with quads). Click a selected tile to
                 remove it. The final tile is the winning tile.
               </p>
-              <div className="mt-[15px] flex min-h-[82px] flex-wrap items-center justify-center gap-1 rounded-lg border border-dashed border-[#69546d] bg-inset px-[9px] py-[14px] text-[11px]">
+              <div className="mt-3 flex min-h-20 flex-wrap items-center justify-center gap-1 rounded-lg border border-dashed border-line bg-inset px-2 py-3 text-xs">
                 {hand.length ? (
                   hand.map((id, i) => (
                     <Tile
@@ -333,22 +324,22 @@ export function RecordForm({
                   </span>
                 )}
               </div>
-              <div className="mt-[5px] mb-2.5 flex items-center justify-between text-[11px] text-muted">
+              <div className="mt-1 mb-2 flex items-center justify-between text-xs text-muted">
                 <span>
                   {hand.length} / 14{hand.length > 14 ? " + quads" : ""} tiles
                 </span>
                 <button
                   type="button"
-                  className="inline-flex min-h-9 items-center justify-center gap-[7px] border-0 bg-transparent py-2 text-xs text-accent hover:underline max-[700px]:min-h-11"
+                  className="button button-quiet px-2 text-xs"
                   onClick={() => setHand([])}
                 >
                   Clear hand
                 </button>
               </div>
-              <div className="grid gap-[11px] [&_button:not(:disabled):hover]:-translate-y-[3px] [&_button:not(:disabled):hover]:outline-2 [&_button:not(:disabled):hover]:outline-accent">
+              <div className="grid gap-3 [&_button:enabled:hover]:outline-1 [&_button:enabled:hover]:outline-offset-1 [&_button:enabled:hover]:outline-accent">
                 {["m", "p", "s", "z"].map((suit, i) => (
                   <div
-                    className="flex items-center gap-[14px] [&>span]:w-[72px] [&>span]:text-[11px] [&>span]:text-muted [&>div]:flex [&>div]:flex-wrap [&>div]:gap-[5px] max-[430px]:flex-col max-[430px]:items-start max-[430px]:gap-[5px] max-[430px]:[&>span]:w-auto"
+                    className="flex flex-col items-start gap-2 [&>span]:shrink-0 [&>span]:text-xs [&>span]:text-muted [&>div]:flex [&>div]:flex-wrap [&>div]:gap-1 sm:flex-row sm:items-center sm:gap-3 sm:[&>span]:w-20"
                     key={suit}
                   >
                     <span>
@@ -375,10 +366,10 @@ export function RecordForm({
             </div>
           )}
         </section>
-        <div className="grid grid-cols-2 gap-[18px] [&>label]:text-sm max-[430px]:grid-cols-1">
+         <div className="grid gap-4 [&>label]:text-sm sm:grid-cols-2">
           <label>
             Played on{" "}
-            <span className="ml-[7px] inline-block text-[11px] font-normal tracking-normal text-muted">
+             <span className="ml-2 text-xs font-normal text-muted">
               Optional
             </span>
             <select
@@ -394,34 +385,34 @@ export function RecordForm({
           </label>
           <label>
             Game link{" "}
-            <span className="ml-[7px] inline-block text-[11px] font-normal tracking-normal text-muted">
+             <span className="ml-2 text-xs font-normal text-muted">
               Optional
             </span>
             <input
               name="gameLink"
               type="url"
               defaultValue={initialRecord?.gameLink ?? ""}
-              placeholder="https://…"
+               placeholder="https://"
               maxLength={2000}
             />
           </label>
         </div>
         <label className="text-sm">
           Screenshot{" "}
-          <span className="ml-[7px] inline-block text-[11px] font-normal tracking-normal text-muted">
+           <span className="ml-2 text-xs font-normal text-muted">
             Optional
           </span>
-          <span className="relative mt-[9px] flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-dashed border-[#69546d] bg-inset px-[15px] py-[22px] text-center focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent [&>strong]:max-w-full [&>strong]:text-xs [&>strong]:font-medium [&>strong]:[overflow-wrap:anywhere] [&>svg]:mb-[3px] [&>svg]:text-accent [&>input]:absolute [&>input]:inset-0 [&>input]:m-0 [&>input]:size-full [&>input]:cursor-pointer [&>input]:opacity-0 [&>img]:mb-[7px] [&>img]:max-h-[180px] [&>img]:rounded-sm [&>img]:object-contain">
+           <span className="relative mt-2 flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-dashed border-line bg-inset p-4 text-center focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent [&>strong]:max-w-full [&>strong]:text-sm [&>strong]:font-medium [&>strong]:[overflow-wrap:anywhere] [&>svg]:text-muted [&>input]:absolute [&>input]:inset-0 [&>input]:m-0 [&>input]:size-full [&>input]:cursor-pointer [&>input]:opacity-0 [&>img]:max-h-44 [&>img]:rounded-sm [&>img]:object-contain">
             {image ? (
               <img src={image} alt="Proof preview" />
             ) : (
-              <Icon name="upload" size={25} />
+               <Icon name="upload" />
             )}
             <strong>
               {imageName || "Choose a screenshot or paste an image"}
             </strong>
             <span className="text-xs text-muted">
-              Ctrl+V / ⌘V · PNG, JPG, WebP or GIF · up to 5 MB
+               PNG, JPG, WebP or GIF · up to 5 MB
             </span>
             <input
               type="file"
@@ -443,7 +434,7 @@ export function RecordForm({
         {image && (
           <button
             type="button"
-            className="inline-flex min-h-9 items-center justify-center gap-[7px] border-0 bg-transparent py-2 text-xs text-accent hover:underline max-[700px]:min-h-11"
+             className="button button-quiet justify-self-start"
             onClick={() => {
               setImage("");
               setImageName("");
@@ -453,8 +444,8 @@ export function RecordForm({
           </button>
         )}
         <label>
-          The story{" "}
-          <span className="ml-[7px] inline-block text-[11px] font-normal tracking-normal text-muted">
+           Notes{" "}
+           <span className="ml-2 text-xs font-normal text-muted">
             Optional
           </span>
           <textarea
@@ -462,32 +453,32 @@ export function RecordForm({
             defaultValue={initialRecord?.description ?? ""}
             rows={3}
             maxLength={2000}
-            placeholder="The lucky draw, the impossible wait, the friends who witnessed it…"
+             placeholder="What happened in this hand?"
           />
         </label>
         {error && (
           <p
-            className="rounded-lg border border-danger/20 bg-danger/5 px-[13px] py-[11px] text-xs text-danger"
+             className="rounded-lg border border-danger/20 px-3 py-2 text-sm text-danger"
             role="alert"
           >
             {error}
           </p>
         )}
-        <div className="flex items-center justify-end gap-2.5 border-t border-line pt-5">
+         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
           <button
             type="button"
-            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-line bg-raised text-content hover:bg-line"
+             className="button button-secondary"
             onClick={onClose}
           >
             Cancel
           </button>
           <button
-            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-transparent bg-accent text-accent-ink shadow-sm hover:bg-accent-hover"
+             className="button button-primary"
             disabled={busy || !types.length}
           >
-            <Icon name={initialRecord ? "edit" : "plus"} size={18} />
+             <Icon name={initialRecord ? "edit" : "plus"} />
             {busy
-              ? "Saving your hand…"
+               ? "Saving…"
               : initialRecord
                 ? "Save changes"
                 : "Record yakuman"}
@@ -533,14 +524,14 @@ export function EditProfile({
     }
   }
   return (
-    <Modal title="Make yourself at home." onClose={onClose}>
+     <Modal title="Edit profile" onClose={onClose}>
       <form
         onSubmit={submit}
-        className="grid gap-[19px] [&_label]:text-sm [&_label>small]:mt-1.5 [&_label>small]:block [&_label>small]:text-[11px] [&_label>small]:text-muted [&_button[type=submit]]:min-h-11"
+         className="grid gap-4 [&_label]:text-sm"
       >
-        <div className="my-2.5 flex flex-wrap items-center gap-[17px] [&>label]:relative [&>label]:overflow-hidden [&>label:focus-within]:outline-2 [&>label:focus-within]:outline-offset-4 [&>label:focus-within]:outline-accent">
+         <div className="flex flex-wrap items-center gap-3 [&>label]:relative [&>label]:overflow-hidden [&>label:focus-within]:outline-2 [&>label:focus-within]:outline-offset-4 [&>label:focus-within]:outline-accent">
           <Avatar user={{ ...user, avatar }} large />
-          <label className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-line bg-raised text-content hover:bg-line">
+           <label className="button button-secondary cursor-pointer">
             Change photo
             <input
               className="sr-only"
@@ -566,7 +557,7 @@ export function EditProfile({
           {avatar && (
             <button
               type="button"
-              className="inline-flex min-h-9 items-center justify-center gap-[7px] border-0 bg-transparent py-2 text-xs text-accent hover:underline max-[700px]:min-h-11"
+               className="button button-quiet"
               disabled={busy || photoLoading || Boolean(cropSource)}
               onClick={() => setAvatar("")}
             >
@@ -601,35 +592,34 @@ export function EditProfile({
             name="pronouns"
             defaultValue={user.pronouns ?? ""}
             maxLength={40}
-            placeholder="e.g. she/her, he/him, they/them"
+             placeholder="e.g. they/them"
           />
         </label>
         <label>
-          About you
+           Bio
           <textarea
             name="bio"
             defaultValue={user.bio}
             maxLength={300}
             rows={3}
-            placeholder="A little about you and your mahjong journey."
           />
         </label>
-        <p className="text-xs text-muted">Your username is @{user.username}.</p>
+         <p className="text-xs text-muted">Username: @{user.username}</p>
         {error && (
           <p
-            className="rounded-lg border border-danger/20 bg-danger/5 px-[13px] py-[11px] text-xs text-danger"
+             className="rounded-lg border border-danger/20 px-3 py-2 text-sm text-danger"
             role="alert"
           >
             {error}
           </p>
         )}
         <button
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-transparent bg-accent text-accent-ink shadow-sm hover:bg-accent-hover w-full"
+           className="button button-primary w-full"
           type="submit"
           disabled={busy || photoLoading || Boolean(cropSource)}
         >
           {busy ? "Saving…" : "Save changes"}
-          <Icon name="check" size={18} />
+           <Icon name="check" />
         </button>
       </form>
     </Modal>

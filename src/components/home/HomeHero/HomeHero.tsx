@@ -1,40 +1,31 @@
-import { Icon } from "../../../components/index";
+import { Icon } from "../../index";
 import mahzonk from "../../../assets/mahzonk.jpg";
 
 export function HomeHero({ addRecord }: { addRecord: () => void }) {
   return (
-    <section className="relative mt-[18px] grid min-h-[350px] grid-cols-[1.15fr_1fr] items-center overflow-hidden border-b border-line min-[1400px]:min-h-[380px] max-[850px]:min-h-[330px] max-[700px]:mt-2 max-[700px]:min-h-[310px] max-[700px]:grid-cols-[1.3fr_1fr] max-[430px]:block max-[430px]:min-h-[300px] [&_h1]:mt-[19px] [&_h1]:text-[45px] [&_h1]:leading-[1.22] [&_h1]:font-[750] [&_h1]:tracking-[-2px] min-[1400px]:[&_h1]:text-[49px] max-[1050px]:[&_h1]:text-[39px] max-[850px]:[&_h1]:text-[35px] max-[700px]:[&_h1]:text-[33px] max-[430px]:[&_h1]:text-[31px] max-[430px]:[&_h1]:tracking-[-1.3px] max-[360px]:[&_h1]:text-[28px] [&_h1>span]:text-accent [&_p]:mt-[19px] [&_p]:text-sm [&_p]:leading-[1.9] [&_p]:text-muted max-[700px]:[&_p]:text-[13px] max-[430px]:[&_p]:relative max-[430px]:[&_p]:z-2 max-[430px]:[&_p]:w-[70%] max-[430px]:[&_p]:text-xs">
-      <div className="relative z-2 pt-[30px] pb-[38px] max-[700px]:pb-[30px] max-[430px]:pt-[26px] max-[430px]:pb-[29px] max-[430px]:[&>div]:text-[8px] max-[430px]:[&>div]:tracking-[1px] max-[360px]:[&>div]:text-[7px]">
-        <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[1.8px] text-accent max-[700px]:tracking-[1px]"></div>
-        <h1>
+    <section className="grid grid-cols-[minmax(0,1fr)_29%] items-center gap-4 border-b border-line py-8 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:gap-8 md:py-12">
+      <div className="contents sm:block">
+        <h1 className="col-span-full font-hero text-[45px] leading-[1.22] font-[750] tracking-[-2px] max-[1050px]:text-[39px] max-[850px]:text-[35px] max-[700px]:text-[33px] max-[430px]:text-[31px] max-[430px]:tracking-[-1.3px] max-[360px]:text-[28px] min-[1400px]:text-[49px]">
           Some hands happen
           <br />
-          once in a <span>lifetime.</span>
+          once in a <span className="text-accent">lifetime.</span>
         </h1>
-        <p>
+        <p className="col-start-1 max-w-[36ch] text-sm leading-relaxed text-secondary sm:mt-4 sm:text-base">
           A place to record your beautiful hands
-          <br className="max-[700px]:hidden" /> Collect your yakuman. Celebrate
-          them together.
+          <br className="max-sm:hidden" /> Collect your yakuman. Celebrate them together.
         </p>
-        <button
-          className="mt-[23px] flex min-h-[34px] items-center gap-4 border-0 bg-transparent py-[7px] text-xs font-semibold text-accent hover:gap-[23px] max-[700px]:mt-[18px] max-[430px]:relative max-[430px]:z-2 max-[430px]:text-[11px]"
-          onClick={addRecord}
-        >
-          Make this one a memory <Icon name="arrow" size={18} />
+        <button className="button button-primary col-start-1 justify-self-start sm:mt-6" onClick={addRecord}>
+          <Icon name="plus" /> Record a yakuman
         </button>
       </div>
-      <div
-        className="relative isolate flex h-[330px] items-center justify-center before:absolute before:inset-10 before:-z-1 before:bg-[radial-gradient(ellipse,#a45f8230_0%,transparent_69%)] before:content-[''] light:before:bg-[radial-gradient(ellipse,#b86e9120_0%,transparent_69%)] min-[1400px]:h-[350px] max-[430px]:absolute max-[430px]:top-[135px] max-[430px]:right-0 max-[430px]:z-1 max-[430px]:h-auto max-[430px]:w-[29%]"
-        aria-hidden="true"
-      >
-        <img
-          src={mahzonk}
-          alt=""
-          width={225}
-          height={225}
-          className="aspect-square w-[225px] max-w-[85%] rounded-3xl object-cover shadow-xl max-[700px]:rounded-2xl max-[430px]:max-w-full"
-        />
-      </div>
+      <img
+        src={mahzonk}
+        alt="The Yakuman Soul mascot holding a mahjong tile"
+        width={225}
+        height={225}
+        fetchPriority="high"
+        className="col-start-2 row-span-2 row-start-2 block aspect-square h-auto w-full max-w-[225px] justify-self-center rounded-2xl sm:row-span-1 sm:row-start-1 sm:rounded-3xl"
+      />
     </section>
   );
 }

@@ -10,28 +10,24 @@ export function ProfileStats({
 }) {
   const { yakumans } = useCatalog();
   return (
-    <div className="my-6 grid grid-cols-3 gap-5 [&>div]:min-w-0 [&>div]:rounded-xl [&>div]:border [&>div]:border-line [&>div]:bg-surface [&>div]:px-6 [&>div]:py-5 [&_strong]:block [&_strong]:font-display [&_strong]:text-[27px] [&_strong]:font-semibold [&_strong]:tracking-[-.8px] [&_small]:text-base [&_small]:font-normal [&_small]:text-muted [&_span]:mt-1 [&_span]:block [&_span]:text-xs [&_span]:text-muted max-[700px]:gap-3 max-[700px]:[&>div]:px-3 max-[700px]:[&_strong]:text-[23px] max-[430px]:gap-2 max-[430px]:[&>div]:px-2.5 max-[430px]:[&>div]:py-4 max-[430px]:[&_strong]:text-[21px] max-[430px]:[&_span]:text-[10px]">
+    <dl className="mt-4 mb-8 grid grid-cols-2 divide-line border-b border-line [&>div]:min-w-0 [&>div]:px-3 [&>div]:py-4 [&_dd]:mt-1 [&_dd]:text-2xl [&_dd]:leading-tight [&_dd]:font-medium [&_dt]:text-xs [&_dt]:text-muted sm:grid-cols-3 sm:divide-x sm:[&>div]:px-5">
       <div>
-        <strong>{posts.length}</strong>
-        <span>Yakuman recorded</span>
+        <dt>Yakuman recorded</dt>
+        <dd>{posts.length.toLocaleString()}</dd>
       </div>
       <div>
-        <strong>
-          {new Set(posts.flatMap((p) => p.types)).size}
-          <small> / {yakumans.length}</small>
-        </strong>
-        <span>Types collected</span>
+        <dt>Types collected</dt>
+        <dd>
+          {new Set(posts.flatMap((p) => p.types)).size.toLocaleString()}
+          <small className="text-sm font-normal text-muted"> / {yakumans.length.toLocaleString()}</small>
+        </dd>
       </div>
-      <div>
-        <strong>
-          {new Date(profile.createdAt).toLocaleDateString(undefined, {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-          })}
-        </strong>
-        <span>The journey began</span>
+      <div className="max-sm:col-span-full max-sm:border-t max-sm:border-line">
+        <dt>Joined</dt>
+        <dd><time dateTime={profile.createdAt} className="text-base sm:text-lg">
+          {new Date(profile.createdAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+        </time></dd>
       </div>
-    </div>
+    </dl>
   );
 }

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif&family=Manrope:wght@750&display=swap");
 @import "tailwindcss";
 @source "./**/*.{ts,tsx}";
 
@@ -7,56 +7,50 @@
 @theme {
   --font-sans:
     "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Manrope", sans-serif;
-  --color-page: #17141e;
-  --color-surface: #211d29;
-  --color-raised: #282331;
-  --color-inset: #1b1722;
-  --color-line: #37303f;
-  --color-content: #f3eff5;
-  --color-muted: #b5aabf;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-hero: "Manrope", var(--font-sans);
+  --color-page: #1b161c;
+  --color-surface: #241e25;
+  --color-raised: #302731;
+  --color-inset: #171318;
+  --color-line: #3c303b;
+  --color-content: #f4edf1;
+  --color-secondary: #cabcc5;
+  --color-muted: #ad9da8;
   --color-accent: #edb1c3;
   --color-accent-ink: #3e1e2c;
   --color-accent-hover: #f6c6d4;
-  --color-success: #b7cbb7;
-  --color-gold: #e2c79c;
-  --color-danger: #f4a3ab;
-  --animate-shimmer: shimmer 2s infinite;
-
-  @keyframes shimmer {
-    to {
-      background-position: -200% 0;
-    }
-  }
+  --color-danger: #f1a2a1;
+  --ease-feedback: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   :root {
     color-scheme: dark;
     font-synthesis: none;
-    @apply bg-page font-sans text-[15px] leading-normal text-content;
+    @apply bg-page font-sans text-[15px] leading-normal text-content tabular-nums;
   }
   body {
-    @apply m-0;
+    @apply m-0 min-h-dvh;
+  }
+  #root {
+    @apply flex min-h-dvh flex-col;
   }
   h1,
   h2,
   h3 {
-    @apply font-display font-bold;
-  }
-  h1,
-  h2 {
-    @apply tracking-[-1.4px];
-  }
-  h3 {
-    @apply tracking-[-0.4px];
+    @apply font-medium;
   }
   button,
   a {
     @apply touch-manipulation;
   }
+  button,
+  a {
+    @apply transition-colors duration-150 ease-feedback;
+  }
   button {
-    @apply cursor-pointer transition-[background,color,transform,border-color] duration-150 disabled:cursor-not-allowed disabled:opacity-45 active:enabled:translate-y-px;
+    @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-45;
   }
   button,
   a,
@@ -79,17 +73,17 @@
   input,
   textarea,
   select {
-    @apply min-h-11 max-w-full rounded-lg border border-line bg-inset px-[13px] py-[11px] text-content accent-accent max-[700px]:text-base;
+    @apply min-h-11 max-w-full rounded-lg border border-line bg-inset px-3 py-2 text-content accent-accent max-[700px]:text-base;
   }
   input::placeholder,
   textarea::placeholder {
-    @apply text-muted opacity-80;
+    @apply text-muted;
   }
   select {
     @apply cursor-pointer;
   }
   textarea {
-    @apply min-h-[90px] resize-y;
+    @apply min-h-24 resize-y;
   }
   label {
     @apply font-medium;
@@ -106,31 +100,30 @@
   @media (prefers-color-scheme: light) {
     :root {
       color-scheme: light;
-      --color-page: #f8f6f9;
-      --color-surface: #fff;
-      --color-raised: #eee8f0;
-      --color-inset: #f4eff5;
-      --color-line: #dcd1df;
-      --color-content: #2b2332;
-      --color-muted: #6f607a;
+      --color-page: #faf5f7;
+      --color-surface: #fffbfd;
+      --color-raised: #f1e6eb;
+      --color-inset: #f6edf1;
+      --color-line: #e6d8df;
+      --color-content: #2b2229;
+      --color-secondary: #5c4e57;
+      --color-muted: #6f5e69;
       --color-accent: #9a3c60;
       --color-accent-ink: #fff7fa;
       --color-accent-hover: #81304e;
-      --color-success: #4d7158;
-      --color-gold: #8c622e;
-      --color-danger: #b63b50;
+      --color-danger: #a4373e;
     }
   }
   @media (prefers-contrast: more) {
     :root {
-      --color-line: #76657d;
-      --color-muted: #d4c8dc;
+      --color-line: #8b7584;
+      --color-muted: #dccbd6;
     }
   }
   @media (prefers-contrast: more) and (prefers-color-scheme: light) {
     :root {
-      --color-line: #75617c;
-      --color-muted: #4e3c58;
+      --color-line: #8b7584;
+      --color-muted: #503c49;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -141,5 +134,55 @@
       transition: none !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2 text-sm leading-5 font-medium;
+  }
+
+  .button-primary {
+    @apply bg-accent text-accent-ink hover:bg-accent-hover;
+  }
+
+  .button-secondary {
+    @apply border-line bg-surface text-content hover:bg-raised;
+  }
+
+  .button-quiet {
+    @apply text-secondary hover:bg-raised hover:text-content;
+  }
+
+  .segmented {
+    @apply flex flex-wrap gap-1;
+  }
+
+  .segment {
+    @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-transparent px-3 py-2 text-xs leading-4 font-medium text-secondary hover:bg-raised hover:text-content max-sm:min-h-11;
+  }
+
+  .segment[aria-pressed="true"] {
+    @apply border-line bg-raised text-content;
+  }
+
+  .search-field {
+    @apply flex min-w-0 items-center gap-2 rounded-lg border border-line bg-inset px-3 text-muted;
+  }
+
+  .search-field:focus-within {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  .search-field input {
+    @apply min-h-11 w-full border-0 bg-transparent px-0 text-base focus-visible:outline-none sm:text-sm;
+  }
+
+  .search-field svg {
+    @apply shrink-0;
   }
 }

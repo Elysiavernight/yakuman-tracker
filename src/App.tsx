@@ -115,7 +115,7 @@ export function App() {
       await api("/auth/logout", send("POST"));
       setUser(null);
       go("home");
-      setNotice("You’re logged out. See you at the table.");
+      setNotice("Logged out");
     } catch (err) {
       setNotice((err as Error).message);
     }
@@ -127,7 +127,7 @@ export function App() {
       await api(`/posts/${deleting.id}`, send("DELETE"));
       setDeleting(null);
       await refresh();
-      setNotice("Yakuman record deleted.");
+      setNotice("Yakuman record deleted");
     } catch (err) {
       setNotice((err as Error).message);
     } finally {
@@ -160,8 +160,12 @@ export function App() {
   return (
     <>
       <a
-        className="fixed top-2 left-2 z-100 -translate-y-[200%] bg-accent p-3 text-accent-ink focus:translate-y-0"
+        className="fixed top-2 left-2 z-100 -translate-y-[200%] rounded-lg bg-accent p-3 text-accent-ink focus:translate-y-0"
         href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
       >
         Skip to content
       </a>
@@ -174,7 +178,8 @@ export function App() {
       />
       <main
         id="main"
-        className="mx-auto min-h-[calc(100vh-230px)] max-w-[1180px] px-[34px] min-[1400px]:max-w-[1240px] max-[1050px]:px-[26px] max-[700px]:px-5 max-[430px]:px-4"
+        tabIndex={-1}
+        className="shell grow"
       >
         {location.page === "home" && (
           <HomePage
@@ -237,7 +242,7 @@ export function App() {
               setRecord(true);
               setRecordAfterAuth(false);
             }
-            setNotice(`Welcome to the table, ${u.name}.`);
+            setNotice(`Signed in as ${u.name}`);
             void refresh();
           }}
         />
@@ -252,7 +257,7 @@ export function App() {
             setSort("recent");
             go("home");
             void refresh();
-            setNotice("A legendary hand, now part of the journey.");
+            setNotice("Yakuman recorded");
           }}
         />
       )}
@@ -264,7 +269,7 @@ export function App() {
           onSuccess={() => {
             setEditingPost(null);
             void refresh();
-            setNotice("Your yakuman record has been updated.");
+            setNotice("Yakuman record updated");
           }}
         />
       )}
@@ -276,7 +281,7 @@ export function App() {
             setUser(u);
             setEdit(false);
             void refresh();
-            setNotice("Your profile has been updated.");
+            setNotice("Profile updated");
           }}
         />
       )}

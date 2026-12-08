@@ -39,7 +39,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   if (!catalog) {
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center gap-5 px-6 text-center">
-        <h1 className="text-2xl font-bold">Yakuman Soul</h1>
+        <h1 className="text-2xl">Yakuman Soul</h1>
         {error ? (
           <>
             <p role="alert" className="text-danger">
@@ -49,7 +49,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
               Make sure the API is running, then try again.
             </p>
             <button
-              className="rounded-lg bg-accent px-5 py-3 font-semibold text-accent-ink"
+              className="button button-primary"
               onClick={() => setAttempt((value) => value + 1)}
             >
               Try again

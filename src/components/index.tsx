@@ -3,7 +3,6 @@ import {
   useId,
   useRef,
   type ReactNode,
-  type CSSProperties,
   type ClipboardEventHandler,
 } from "react";
 import type { User } from "../types";
@@ -97,7 +96,7 @@ const paths: Record<string, ReactNode> = {
 };
 export function Icon({
   name,
-  size = 20,
+  size = 16,
   ...rest
 }: {
   name: string;
@@ -111,13 +110,13 @@ export function Icon({
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.65"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       {...rest}
     >
-      {paths[name] ?? paths.sparkle}
+      {paths[name]}
     </svg>
   );
 }
@@ -131,12 +130,7 @@ export function Avatar({
   return (
     <span
       data-avatar
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden ${user.avatar ? "bg-transparent" : "border border-[hsl(var(--avatar-hue)_20%_40%)] bg-[hsl(var(--avatar-hue)_21%_29%)]"} font-semibold text-[hsl(var(--avatar-hue)_45%_88%)] [&>img]:size-full [&>img]:object-cover ${large ? "size-[76px] rounded-[23px] text-[23px]" : "size-[37px] rounded-xl text-[11px]"}`}
-      style={
-        {
-          "--avatar-hue": `${(user.name.charCodeAt(0) * 31) % 360}`,
-        } as CSSProperties
-      }
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden font-medium [&>img]:size-full [&>img]:object-cover ${user.avatar ? "" : "border border-line bg-raised text-secondary"} ${large ? "size-[72px] rounded-2xl text-xl" : "size-9 rounded-lg text-xs"}`}
     >
       {user.avatar ? (
         <img src={user.avatar} alt="" />
@@ -171,6 +165,7 @@ export function Tile({
           "Red dragon",
         ][n - 1]
       : `${n} ${suit === "m" ? "characters" : suit === "p" ? "circles" : "bamboo"}`;
+  const accessibleLabel = winning ? `${label}, winning tile` : label;
   const content = (
     <span className="pointer-events-none relative block size-full select-none">
       <img
@@ -192,21 +187,21 @@ export function Tile({
       />
     </span>
   );
-  const className = `relative inline-flex h-[45px] w-8 shrink-0 items-center justify-center rounded-[3px] border-0 bg-transparent p-0 align-middle max-[430px]:h-[38px] max-[430px]:w-[25px] ${winning ? "ml-[5px] ring-2 ring-accent/70 shadow-[0_0_16px_#e8a7bd20]" : ""}`;
+  const className = `relative inline-flex h-11 w-8 shrink-0 items-center justify-center rounded-sm border-0 bg-transparent p-0 align-middle max-[430px]:h-8 max-[430px]:w-6 ${winning ? "ml-2 outline-1 outline-offset-1 outline-accent" : ""}`;
   return onClick ? (
     <button
       type="button"
       data-tile
       className={className}
-      title={label}
-      aria-label={label}
+      title={accessibleLabel}
+      aria-label={accessibleLabel}
       onClick={onClick}
       disabled={disabled}
     >
       {content}
     </button>
   ) : (
-    <span data-tile className={className} role="img" aria-label={label}>
+    <span data-tile className={className} role="img" aria-label={accessibleLabel}>
       {content}
     </span>
   );
@@ -214,7 +209,8 @@ export function Tile({
 export function Hand({ tiles }: { tiles: string[] }) {
   return (
     <div
-      className="flex flex-wrap items-center gap-1 max-[430px]:gap-[3px]"
+      className="flex flex-wrap items-center gap-1"
+      role="group"
       aria-label="Winning hand"
     >
       {tiles.map((t, i) => (
@@ -254,11 +250,7 @@ export function Modal({
       ref={ref}
       onPaste={onPaste}
       aria-labelledby={titleId}
-      className={
-        wide
-          ? "m-auto max-h-[calc(100dvh-48px)] overflow-auto overscroll-contain rounded-[18px] border border-[#62506a] bg-surface p-7 text-content shadow-[0_30px_90px_#0008] backdrop:bg-[#0b0812c7] light:border-[#c4accb] light:backdrop:bg-[#2b153255] max-[700px]:max-h-[calc(100dvh-30px)] max-[700px]:p-6 max-[430px]:p-5 w-[min(760px,calc(100%-30px))] max-[700px]:w-[calc(100%-24px)]"
-          : "m-auto max-h-[calc(100dvh-48px)] overflow-auto overscroll-contain rounded-[18px] border border-[#62506a] bg-surface p-7 text-content shadow-[0_30px_90px_#0008] backdrop:bg-[#0b0812c7] light:border-[#c4accb] light:backdrop:bg-[#2b153255] max-[700px]:max-h-[calc(100dvh-30px)] max-[700px]:p-6 max-[430px]:p-5 w-[min(460px,calc(100%-30px))]"
-      }
+      className={`m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-auto overscroll-contain rounded-2xl border border-line bg-surface p-5 text-content backdrop:bg-black/60 sm:p-6 ${wide ? "max-w-[760px]" : "max-w-[460px]"}`}
       onCancel={(e) => {
         if (e.target !== e.currentTarget) return;
 
@@ -291,8 +283,8 @@ export function Modal({
           onClose();
       }}
     >
-      <div className="mb-3 flex items-center justify-between gap-[15px] [&_h2]:text-[23px] [&_h2]:font-semibold [&_h2]:tracking-[-.8px] max-[430px]:[&_h2]:text-xl">
-        <h2 id={titleId}>{title}</h2>
+      <div className="mb-4 flex items-center justify-between gap-4 border-b border-line pb-3">
+        <h2 id={titleId} className="text-xl sm:text-2xl">{title}</h2>
         <button
           className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border-0 bg-transparent text-muted hover:bg-raised hover:text-content max-[700px]:size-11"
           onClick={onClose}
@@ -315,12 +307,9 @@ export function Empty({
   action?: ReactNode;
 }) {
   return (
-    <div className="col-span-full flex flex-col items-center rounded-[14px] border border-dashed border-line bg-surface px-5 py-[60px] text-center [&_h3]:mb-[9px] [&_h3]:text-xl [&_p]:max-w-[350px] [&_p]:text-xs [&_p]:leading-[1.8] [&_p]:text-muted [&>button]:mt-[23px]">
-      <span className="mb-[19px] text-accent">
-        <Icon name="tiles" size={30} />
-      </span>
-      <h3>{title}</h3>
-      <p>{text}</p>
+    <div className="col-span-full flex flex-col items-start rounded-2xl border border-line bg-surface p-6 [&>button]:mt-4">
+      <h3 className="text-lg">{title}</h3>
+      <p className="mt-1 max-w-[56ch] text-sm text-secondary">{text}</p>
       {action}
     </div>
   );

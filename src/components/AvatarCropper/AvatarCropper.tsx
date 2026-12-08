@@ -37,13 +37,13 @@ export function AvatarCropper({
       className="grid gap-4 rounded-xl border border-line bg-inset p-4"
     >
       <div>
-        <h3 className="text-base font-semibold">Frame your photo</h3>
+        <h3 className="text-base">Crop profile photo</h3>
         <p className="mt-1 text-xs leading-relaxed text-muted">
           Drag to reposition, or focus the image and use the arrow keys. Adjust
           zoom and rotation below.
         </p>
       </div>
-      <div className="relative h-[280px] overflow-hidden rounded-lg bg-black max-[430px]:h-[230px]">
+      <div className="relative h-56 overflow-hidden rounded-lg bg-black sm:h-[280px]">
         <Cropper
           image={source}
           crop={crop}
@@ -116,7 +116,7 @@ export function AvatarCropper({
             setZoom(1);
             setRotation(0);
           }}
-          className="mr-auto min-h-11 rounded-lg px-2 text-xs text-accent hover:bg-raised"
+          className="button button-quiet mr-auto px-2"
         >
           Reset crop
         </button>
@@ -124,7 +124,7 @@ export function AvatarCropper({
           type="button"
           disabled={busy}
           onClick={onCancel}
-          className="min-h-11 rounded-lg border border-line bg-raised px-3 text-xs hover:bg-line"
+          className="button button-secondary"
         >
           Cancel crop
         </button>
@@ -132,7 +132,7 @@ export function AvatarCropper({
           type="button"
           disabled={busy || !area}
           onClick={() => void apply()}
-          className="min-h-11 rounded-lg bg-accent px-3 text-xs font-semibold text-accent-ink hover:bg-accent-hover"
+          className="button button-primary"
         >
           {busy ? "Cropping…" : "Use photo"}
         </button>

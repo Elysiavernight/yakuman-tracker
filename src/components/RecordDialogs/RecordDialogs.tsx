@@ -22,24 +22,24 @@ export function RecordDialogs({
     <>
       {deleting && (
         <Modal
-          title="Delete this memory?"
+           title="Delete yakuman record?"
           onClose={() => !deleteBusy && onCloseDelete()}
         >
-          <p className="mt-[7px] mb-6 text-sm leading-[1.8] text-muted">
+           <p className="mb-5 text-sm leading-relaxed text-secondary">
             This will permanently remove your{" "}
             {deleting.types.map((t) => getYakuman(t).name).join(" + ")} record
-            and its proof.
+             and any attached screenshot.
           </p>
-          <div className="flex items-center justify-end gap-2.5 border-t border-line pt-5">
+           <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line pt-4">
             <button
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-line bg-raised text-content hover:bg-line"
+               className="button button-secondary"
               onClick={() => onCloseDelete()}
               disabled={deleteBusy}
             >
-              Keep it
+               Cancel
             </button>
             <button
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-transparent bg-danger text-[#441b24]"
+               className="button button-secondary text-danger"
               onClick={onDelete}
               disabled={deleteBusy}
             >
@@ -50,7 +50,7 @@ export function RecordDialogs({
       )}
       {proof && (
         <Modal
-          title="The proof. The moment."
+           title="Winning screenshot"
           onClose={() => onCloseProof()}
           wide
         >

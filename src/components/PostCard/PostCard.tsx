@@ -33,15 +33,15 @@ export function PostCard({
     0,
   );
   return (
-    <article className="rounded-[14px] border border-line bg-surface overflow-hidden px-6 pt-[23px] min-[1400px]:px-[27px] min-[1400px]:pt-[25px] max-[1050px]:px-5 max-[430px]:px-[17px] max-[430px]:pt-[19px]">
+    <article className="rounded-2xl border border-line bg-surface px-4 pt-4 sm:px-6 sm:pt-5">
       {showPinned && post.pinned && (
-        <div className="mb-3 flex items-center gap-1.5 text-xs font-medium text-accent">
-          <Icon name="pin" size={14} /> Pinned
+        <div className="mb-3 flex items-center gap-2 text-xs font-medium text-muted">
+          <Icon name="pin" /> Pinned
         </div>
       )}
-      <header className="flex items-start justify-between gap-[14px] max-[430px]:gap-2">
+      <header className="flex items-start justify-between gap-3">
         <button
-          className="flex min-w-0 items-center gap-2.5 border-0 bg-transparent p-0 text-left [&_strong]:block [&_strong]:text-sm [&_strong]:font-semibold [&_strong]:[overflow-wrap:anywhere] [&:hover_strong]:text-accent [&_small]:mt-[3px] [&_small]:flex [&_small]:flex-wrap [&_small]:items-center [&_small]:gap-1.5 [&_small]:text-[11px] [&_small]:text-muted max-[430px]:[&_strong]:text-[13px] max-[430px]:[&_small]:gap-1 max-[430px]:[&_small]:text-[10px]"
+          className="flex min-w-0 items-center gap-2 rounded-lg text-left hover:text-accent [&_strong]:block [&_strong]:text-sm [&_strong]:font-medium [&_strong]:[overflow-wrap:anywhere] [&_small]:flex [&_small]:flex-wrap [&_small]:items-center [&_small]:gap-x-1 [&_small]:text-xs [&_small]:text-muted"
           onClick={onProfile}
         >
           <Avatar user={post.user} />
@@ -57,48 +57,44 @@ export function PostCard({
                 {timeAgo(post.createdAt)}
               </time>
               {post.user.demo && (
-                <span className="ml-[3px] rounded-[3px] border border-line bg-raised px-1 py-px text-[10px] font-normal text-muted">
-                  Sample
+                 <span>
+                   · Sample
                 </span>
               )}
             </small>
           </span>
         </button>
         <span
-          className="inline-flex shrink-0 items-center gap-[5px] rounded-[5px] border border-gold/20 bg-gold/5 px-[7px] py-[5px] text-[10px] font-semibold tracking-[.4px] whitespace-nowrap text-gold data-[double=true]:border-accent/25 data-[double=true]:bg-accent/5 data-[double=true]:text-accent max-[700px]:text-[9px] max-[430px]:text-[8px]"
+          className="shrink-0 text-xs whitespace-nowrap text-muted data-[double=true]:font-medium data-[double=true]:text-accent"
           data-double={multiplier >= 2}
         >
-          <Icon name="sparkle" size={13} />
-          {multiplier >= 2 ? `${multiplier}× YAKUMAN` : "YAKUMAN"}
+          {multiplier >= 2 ? `${multiplier}× yakuman` : "Yakuman"}
         </span>
       </header>
-      <div className="mt-[22px] flex flex-wrap items-baseline gap-3 [&_h3]:text-2xl [&_h3]:leading-[1.3] [&_h3]:font-semibold [&_h3]:tracking-[-.8px] [&>span]:font-serif [&>span]:text-lg [&>span]:text-accent/85 min-[1400px]:[&_h3]:text-[27px] max-[850px]:gap-[7px] max-[850px]:[&_h3]:text-[22px] max-[700px]:[&_h3]:text-2xl max-[430px]:[&_h3]:text-[23px] max-[430px]:[&>span]:text-base">
-        <h3>{post.types.map((id) => getYakuman(id).name).join(" + ")}</h3>
-        <span lang="ja">{y.japanese}</span>
+      <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h3 className="text-2xl leading-tight">{post.types.map((id) => getYakuman(id).name).join(" + ")}</h3>
+        <span lang="ja" className="text-base text-muted">{y.japanese}</span>
       </div>
-      <p className="mt-[5px] text-xs text-muted">
+      <p className="mt-1 text-sm text-secondary">
         {post.types.map((id) => getYakuman(id).english).join(" + ")}
       </p>
       {post.hand.length > 0 && (
-        <div className="mt-[21px] rounded-lg border border-accent/5 bg-inset px-4 pt-[15px] pb-[18px] max-[1050px]:px-2.5 max-[430px]:pt-[13px] max-[430px]:pb-4">
-          <div className="mb-[13px] flex justify-between gap-2 text-[10px] font-medium tracking-[.7px] text-muted [&>span:last-child]:flex [&>span:last-child]:items-center [&>span:last-child]:gap-[5px] [&_i]:size-1 [&_i]:rounded-full [&_i]:bg-success max-[430px]:text-[9px]">
-            <span>THE WINNING HAND</span>
-            <span>
-              <i />
-              {post.hand.length} tiles
-            </span>
+        <div className="mt-4 rounded-lg border border-line bg-inset p-3 sm:p-4">
+          <div className="mb-2 flex justify-between gap-2 text-xs text-muted">
+            <span>Winning hand</span>
+            <span>{post.hand.length} tiles</span>
           </div>
           <Hand tiles={post.hand} />
         </div>
       )}
       {post.description && (
-        <p className="mt-[18px] text-sm leading-[1.85] whitespace-pre-wrap text-[#d3cad9] [overflow-wrap:anywhere] light:text-[#65536f] max-[700px]:text-[15px] max-[430px]:text-sm">
+        <p className="mt-4 text-sm leading-relaxed whitespace-pre-wrap text-secondary [overflow-wrap:anywhere]">
           {post.description}
         </p>
       )}
       {post.image && (
         <button
-          className="relative mt-[17px] w-full overflow-hidden rounded-[7px] border border-line bg-inset p-0 hover:border-accent [&>img]:max-h-[260px] [&>img]:w-full [&>img]:object-cover [&>span]:flex [&>span]:items-center [&>span]:gap-[7px] [&>span]:px-[13px] [&>span]:py-2.5 [&>span]:text-[11px] [&>span]:text-muted [&>span>svg:last-child]:ml-auto"
+          className="mt-4 w-full overflow-hidden rounded-lg border border-line bg-inset text-secondary hover:bg-raised hover:text-content [&>img]:max-h-64 [&>img]:w-full [&>img]:object-cover [&>span]:flex [&>span]:min-h-11 [&>span]:items-center [&>span]:gap-2 [&>span]:px-3 [&>span]:text-xs [&>span>svg:last-child]:ml-auto"
           onClick={onProof}
         >
           <img
@@ -110,21 +106,21 @@ export function PostCard({
           <span>
             <Icon name="image" size={16} />
             View screenshot
-            <Icon name="external" size={14} />
+            <Icon name="external" />
           </span>
         </button>
       )}
-      <footer className="mt-[22px] flex min-h-[49px] flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line py-1 text-[11px] text-muted [&>div>span]:flex [&>div>span]:items-center [&>div>span]:gap-[7px] [&_a]:flex [&_a]:min-h-11 [&_a]:items-center [&_a]:gap-[7px] [&_a:hover]:text-accent max-[700px]:min-h-[52px] max-[700px]:text-xs">
+      <footer className="mt-4 flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line py-1 text-xs text-muted [&>div>span]:flex [&>div>span]:items-center [&>div>span]:gap-2 [&_a]:flex [&_a]:min-h-11 [&_a]:items-center [&_a]:gap-2 [&_a:hover]:text-accent">
         <div>
           {post.gameLink ? (
             <a href={post.gameLink} target="_blank" rel="noopener noreferrer">
-              <Icon name="link" size={15} />
+              <Icon name="link" />
               View game replay
-              <Icon name="external" size={12} />
+              <Icon name="external" />
             </a>
           ) : (
             <span>
-              <Icon name="book" size={15} />A page in the journey
+              No replay added
             </span>
           )}
         </div>
@@ -133,7 +129,7 @@ export function PostCard({
             {onPin && (
               <button
                 type="button"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-accent hover:bg-raised disabled:cursor-not-allowed disabled:opacity-50"
+                className="button button-quiet px-2 text-xs"
                 onClick={onPin}
                 disabled={pinDisabled}
                 aria-label={
@@ -153,7 +149,7 @@ export function PostCard({
             {onEdit && (
               <button
                 type="button"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-accent hover:bg-raised"
+                className="button button-quiet px-2 text-xs"
                 onClick={onEdit}
                 aria-label="Edit yakuman record"
               >
@@ -169,14 +165,7 @@ export function PostCard({
               <Icon name="trash" size={16} />
             </button>
           </div>
-        ) : (
-          <span
-            className="font-serif text-[15px] tracking-[2px] text-accent/40"
-            lang="ja"
-          >
-            役満
-          </span>
-        )}
+        ) : null}
       </footer>
     </article>
   );

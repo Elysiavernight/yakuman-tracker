@@ -1,12 +1,14 @@
 export function Loading() {
   return (
     <div
-      className="grid gap-[18px] pb-[35px] text-center text-xs text-muted"
+      className="grid gap-4 rounded-2xl border border-line bg-surface p-6 text-sm text-secondary"
       role="status"
     >
-      <div className="h-[230px] animate-shimmer rounded-[14px] border border-line bg-[linear-gradient(100deg,var(--color-surface),var(--color-raised),var(--color-surface))] bg-size-[200%_100%] motion-reduce:animate-none" />
-      <div className="h-[230px] animate-shimmer rounded-[14px] border border-line bg-[linear-gradient(100deg,var(--color-surface),var(--color-raised),var(--color-surface))] bg-size-[200%_100%] motion-reduce:animate-none" />
-      <span>Gathering the memories…</span>
+      <span>Loading…</span>
+      <div className="grid gap-2" aria-hidden="true">
+        <div className="h-3 w-32 rounded-sm bg-raised" />
+        <div className="h-3 w-56 max-w-full rounded-sm bg-raised" />
+      </div>
     </div>
   );
 }
@@ -19,13 +21,13 @@ export function ErrorState({
 }) {
   return (
     <div
-      className="rounded-[14px] border border-line bg-surface p-[35px] [&_h3]:mb-2.5 [&_p]:mb-5 [&_p]:text-xs [&_p]:text-muted"
+      className="rounded-2xl border border-line bg-surface p-6"
       role="alert"
     >
-      <h3>Couldn’t reach the table.</h3>
-      <p>{error}</p>
+      <h3 className="text-lg">Couldn’t load records</h3>
+      <p className="mt-1 text-sm text-secondary">{error}</p>
       <button
-        className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-[17px] py-2.5 text-xs font-semibold whitespace-nowrap max-[700px]:min-h-11 border-line bg-raised text-content hover:bg-line"
+        className="button button-secondary mt-4"
         onClick={retry}
       >
         Try again

@@ -17,4 +17,8 @@ Build with React + vite and tailwind css
 4. Observe localhost:5173
 
 
-Also you will need a backend server : (link to be updated)
+ Also you will need a backend server : (link to be updated)
+
+## Design credit
+
+This frontend refresh used [unslop by Damir Sokolovsky (@heydamir)](https://x.com/heydamir), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
